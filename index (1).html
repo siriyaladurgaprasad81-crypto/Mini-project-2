@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+        #result {
+            margin-top: 20px;
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ticket Booking System</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+
+    <select id="destination">
+        <option value="">Select Destination</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Mumbai">Mumbai</option>
+    </select>
+
+    <input type="number" id="tickets" placeholder="Number of Tickets">
+
+    <button onclick="bookTicket()">Book Ticket</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function bookTicket() {
+    let name = document.getElementById("name").value;
+    let destination = document.getElementById("destination").value;
+    let tickets = document.getElementById("tickets").value;
+
+    if (name === "" || destination === "" || tickets === "") {
+        alert("Please fill all details.");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Booking Successful!<br>" +
+        "Name: " + name + "<br>" +
+        "Destination: " + destination + "<br>" +
+        "Tickets: " + tickets;
+}
+</script>
+
+</body>
+</html>
